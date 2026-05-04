@@ -1,0 +1,53 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+interface FormaPagamento {
+    +pagar(valor: double): boolean
+}
+
+class Terminal {
+    -valor: double
+    +Terminal(valor: double)
+    +processar(forma: FormaPagamento): boolean
+}
+
+class Pedido {
+    -descricao: String
+    -valor: double
+    -pago: boolean
+    +Pedido(descricao: String, valor: double)
+    +isPago(): boolean
+    +pagarComPix(): void
+    +pagarComCartaoCredito(): void
+    +pagarComCartaoDebito(): void
+    +pagarComBoleto(): void
+}
+
+class PagamentoPix {
+    +pagar(valor: double): boolean
+}
+
+class PagamentoCartaoCredito {
+    -LIMITE: double
+    +pagar(valor: double): boolean
+}
+
+class PagamentoCartaoDebito {
+    -SALDO: double
+    +pagar(valor: double): boolean
+}
+
+class PagamentoBoleto {
+    +pagar(valor: double): boolean
+}
+
+FormaPagamento <|.. PagamentoPix
+FormaPagamento <|.. PagamentoCartaoCredito
+FormaPagamento <|.. PagamentoCartaoDebito
+FormaPagamento <|.. PagamentoBoleto
+
+Pedido --> Terminal : usa
+Terminal --> FormaPagamento : processa
+
+@enduml
